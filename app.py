@@ -827,8 +827,8 @@ def handle_renew_antibot(sb, project_name):
         except Exception:
             continue
 
-    print(f"[{project_name}] 未检测到续期人机验证窗口，继续等待续期结果")
-    return False
+    print(f"[{project_name}] 未检测到续期人机验证窗口（本次无需 Cap），不取消弹窗，继续等待续期结果")
+    return True
 
 def cancel_renew_antibot_dialog(sb):
     """Cap 验证失败时点击续期弹窗里的 Cancel 关闭弹窗。"""
@@ -1281,8 +1281,7 @@ def login(sb, email, password):
 
     captcha_ok = click_captcha_checkbox(sb, '登录验证码', timeout=15)
     if not captcha_ok:
-        print("⚠️ 登录验证码未完成，暂不点击登录按钮，避免直接提交。")
-        return False
+        print("⚠️ 15 秒内未检测到/未完成登录验证码（可能本次无需 Cap），仍继续点击登录。")
 
     sb.sleep(2)
 
